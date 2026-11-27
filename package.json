@@ -1,9 +1,10 @@
 {
   "scripts": {
     "build:puzzle": "cd puzzle && vite build",
-    "build:app": "cd app && vite build",
+    "build:app": "cd app && npm run build",
     "deploy:app": "cd app && npm run deploy",
-    "deploy": "npm run build:puzzle && npm run deploy:app"
+    "deploy": "npm run build:puzzle && npm run deploy:app",
+    "build:desktop": "npm run build:puzzle && npm run build:app && cd desktop && npm run dist"
   },
   "devDependencies": {
     "concurrently": "^8.0.0",

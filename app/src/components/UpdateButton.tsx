@@ -31,6 +31,21 @@ export function UpdateButton() {
 
     try {
       setIsUpdating(true);
+
+      // В десктоп-приложении обновление качает сама обёртка и перезагружает окно
+      if (window.desktop) {
+        setUpdateStatus('Абнаўленне ...');
+        const { updated } = await window.desktop.update();
+        if (!updated) {
+          setUpdateStatus('Апошняя версія');
+          setTimeout(() => {
+            setIsUpdating(false);
+            setUpdateStatus('');
+          }, 3000);
+        }
+        return;
+      }
+
       setUpdateStatus('Ачыстка кэша...');
 
       // Сначала пробуем использовать Service Worker для обновления кэша

@@ -1,0 +1,56 @@
+{
+  "name": "yk-games-desktop",
+  "productName": "YK Games",
+  "description": "Гульні Якуба Коласа",
+  "author": "taras",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "io.github.korotovsky-taras.yk-games",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "logger.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../app/dist",
+        "to": "bundle",
+        "filter": [
+          "**/*",
+          "!**/.DS_Store"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "../app/public/icons/icon-256x256.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Гульні",
+      "artifactName": "yk-games-setup-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}
