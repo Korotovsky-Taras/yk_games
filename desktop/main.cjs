@@ -178,6 +178,12 @@ ipcMain.handle('desktop:update', async () => {
 // Версия игры, которая сейчас открыта (для e2e-тестов и отладки)
 ipcMain.handle('desktop:version', () => activeBundle?.manifest.version);
 
+// Кнопка выхода на главном экране: окно полноэкранное, без рамки, а на планшете нет Alt+F4
+ipcMain.handle('desktop:quit', () => {
+    log('Выход по кнопке');
+    app.quit();
+});
+
 if (!app.requestSingleInstanceLock()) {
     app.quit();
 } else {

@@ -21,7 +21,8 @@ export async function launchApp(options: { userData: string; updateUrl: string }
 }
 
 export async function closeApp(app: ElectronApplication) {
-  await app.close();
+  // Приложение могло уже закрыться само (тест кнопки выхода)
+  await app.close().catch(() => {});
 }
 
 /** Версия игры из bundle.json собранного dist/ */
@@ -53,7 +54,8 @@ export async function touchTap(page: Page, point: Point) {
   const session = await cdp(page);
   await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ ...point, id: 1 }] });
   await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await session.detach();
+  // Окно могло закрыться от этого касания (кнопка выхода)
+  await session.detach().catch(() => {});
 }
 
 export async function touchDrag(page: Page, from: Point, to: Point, steps = 12) {
@@ -65,7 +67,8 @@ export async function touchDrag(page: Page, from: Point, to: Point, steps = 12) 
     await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y, id: 1 }] });
   }
   await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await session.detach();
+  // Окно могло закрыться от этого касания (кнопка выхода)
+  await session.detach().catch(() => {});
 }
 
 /** Касание по центру элемента — как click() в Playwright, ждём, пока элемент перестанет двигаться (анимации) */

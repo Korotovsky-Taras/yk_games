@@ -5,6 +5,8 @@ interface Window {
     desktop?: {
         update(): Promise<{ updated: boolean }>;
         version(): Promise<number | undefined>;
+        /** Нет в установках 1.0.0, которые обновились до новой игры */
+        quit?(): Promise<void>;
     };
 }
 

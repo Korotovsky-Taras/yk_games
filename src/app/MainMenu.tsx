@@ -1,5 +1,6 @@
 import { games } from '~/games/registry';
 import { GameButton } from './GameButton';
+import { ExitButton } from './ExitButton';
 import { UpdateButton } from './UpdateButton';
 import { VersionLabel } from './VersionLabel';
 
@@ -9,6 +10,7 @@ export function MainMenu() {
       {games.map((game) => (
         <GameButton key={game.id} to={`/${game.id}`} title={game.title} icon={game.icon} />
       ))}
+      <ExitButton />
       <UpdateButton />
       <VersionLabel />
     </div>

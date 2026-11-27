@@ -60,6 +60,18 @@ async function findPiecePoint(page: Page) {
   });
 }
 
+test('кнопка выхода закрывает приложение после подтверждения', async () => {
+  const { app, page } = session;
+  await tapElement(page, page.getByLabel('Закрыць гульні'));
+  await tapElement(page, page.getByText('Застацца'));
+  await expect(page.getByText('Закрыць гульні?')).toBeHidden();
+
+  await tapElement(page, page.getByLabel('Закрыць гульні'));
+  const closed = app.waitForEvent('close');
+  await tapElement(page, page.getByRole('button', { name: 'Закрыць', exact: true }));
+  await closed;
+});
+
 test('главное меню и «Запамінанні» — касаниями', async () => {
   const { page } = session;
   await tapElement(page, page.getByText('Запамінанні'));
