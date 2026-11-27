@@ -1,0 +1,23 @@
+# Проверка каждого коммита: типы, юнит-тесты, сборка и e2e в Electron (обновление и касания)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Electron на Linux без экрана — через виртуальный дисплей
+      - run: xvfb-run --auto-servernum npx playwright test

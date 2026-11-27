@@ -1,14 +1,91 @@
 {
+  "name": "yk-games",
+  "productName": "YK Games",
+  "description": "Гульні Якуба Коласа",
+  "author": "taras",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "homepage": "https://korotovsky-taras.github.io/yk_games/",
+  "main": "desktop/main.cjs",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "build:puzzle": "cd puzzle && vite build",
-    "build:app": "cd app && npm run build",
-    "deploy:app": "cd app && npm run deploy",
-    "deploy": "npm run build:puzzle && npm run deploy:app",
-    "build:desktop": "npm run build:puzzle && npm run build:app && cd desktop && npm run dist"
+    "dev": "vite",
+    "build": "vite build && node scripts/bundle-manifest.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "check": "npm run typecheck && npm test",
+    "deploy": "npm run check && npm run build && gh-pages -d dist",
+    "desktop": "electron .",
+    "desktop:dist": "npm run check && npm run build && electron-builder --win"
   },
   "devDependencies": {
-    "concurrently": "^8.0.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "@headlessui/react": "2.2.0",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/forms": "0.5.10",
+    "@tailwindcss/vite": "4.0.17",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "19.0.12",
+    "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-react": "4.3.4",
+    "clsx": "2.1.1",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
     "gh-pages": "^6.3.0",
-    "vite": "^5.0.0"
+    "immer": "10.1.1",
+    "jsdom": "26.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-router-dom": "7.4.1",
+    "tailwindcss": "4.0.17",
+    "typescript": "5.8.2",
+    "vite": "6.2.3",
+    "vitest": "3.0.9"
+  },
+  "build": {
+    "appId": "io.github.korotovsky-taras.yk-games",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/*.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist",
+        "to": "bundle",
+        "filter": [
+          "**/*",
+          "!**/.DS_Store"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "desktop/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Гульні",
+      "artifactName": "yk-games-setup-${version}.exe"
+    }
   }
 }

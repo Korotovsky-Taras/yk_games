@@ -25,3 +25,7 @@ coverage
 
 # electron-builder output
 release
+
+# тесты
+test-results
+playwright-report

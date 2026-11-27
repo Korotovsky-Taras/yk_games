@@ -1,0 +1,30 @@
+@import "./theme.css";
+
+button {
+  font-family: inherit;
+}
+
+/* Игра в основном для тачскринов: без выделения текста и «перетаскивания» картинок при долгом нажатии,
+   без задержки и масштаба по двойному касанию */
+html {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+body {
+  background-color: hsl(206, 45%, 15%);
+}
+
+#root {
+  min-width: 375px;
+}
+
+.timer {
+  font-variant-numeric: tabular-nums;
+}
